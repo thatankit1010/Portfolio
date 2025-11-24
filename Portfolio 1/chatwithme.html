@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .nav20 {
+            margin-left: 45px;
+           text-align: center;
+            background-color: white;
+            width: 600px;
+            height: 450px;
+            border-radius: 15%;
+            box-shadow: 5px 5px 5px 5px grey;
+            margin-top: 50px;
+        }
+
+        .nav40 {
+            width: 40%;
+            border: 2px solid black;
+border-radius: 10px;
+            background-color: white;
+            height: 25px;
+            border: 1px solid grey;
+            box-shadow: 2px 2px 2px 2px gray,-2px -2px 2px gray;
+        }
+
+        .nav50 {
+            margin-left: 10px;
+            margin-top: -190px;
+        }
+
+        .nav60 {
+
+            height: 70px;
+            margin-left: 10px;
+              margin-top: 10px;
+        }
+
+        .nav70 {
+            color: black;
+
+            background-color: skyblue;
+            padding: 10px;
+            border-radius: 10px;
+            width: 20%;
+            box-shadow: 0px 0px 25px skyblue;
+            border: 2px solid skyblue;
+            font-size: 15px;
+            margin-left: 240px;
+            margin-top: 40px;
+        }
+
+        .nav70:hover {
+            color: black;
+
+            background-color: yellow;
+            padding: 10px;
+            border-radius: 10px;
+            width: 20%;
+
+            box-shadow: 0px 0px 25px yellow;
+            border: 2px solid yellow;
+            font-size: 15px;
+        }
+
+        .nav80 {
+            margin-left: 10px;
+           margin-top: 10px;
+        }
+
+        .name {
+            margin-left: 10px;
+            margin-bottom: 10px;
+              margin-top: -50px;
+        }
+        h1{
+            font-size: 50px;
+            margin-top: 10px;
+        }
+        hr{
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav20">
+  <h1>Contact</h1>
+  <hr><br><br>
+        <div>
+            <input type="text" placeholder="Name" class="nav40 name" id="name">
+            <small id="name_error"></small>
+        </div>
+        <div>
+            <input type="email" placeholder="Email" class="nav40 nav50" id="mail">
+            <small id="email_error"></small>
+        </div>
+        <div>
+            <input type="text" placeholder="Phone No." class="nav40 nav80" id="phone">
+            <small id="phone_error"></small>
+        </div>
+        <div>
+            <input type="text" placeholder="Message" class="nav40 nav60">
+        </div>
+        <button class="nav70" style="display: block;" onclick="validation()">Send</button>
+    </div>
+    <br>
+    <!-- Contact code start -->
+    <script>
+
+        function validation() {
+            var n = document.getElementById("name").value;
+            var m = document.getElementById("mail").value;
+            var p = document.getElementById("phone").value;
+            const name_pattern = /^[A-Za-z .]+$/;
+            const email_Pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phone_Pattern = "^(\\+\\d{1,3}[- ]?)?\\d{10}$";
+
+            //Name validation
+            if (n == "") {
+                document.getElementById("name_error").textContent = "Name must be filled"
+                document.getElementById("name").style.border = "2px solid red";
+                document.getElementById("name_error").style.color = "red";
+            }
+            else if (!name_pattern.test(n)) {
+                document.getElementById("name_error").textContent = "Alphabets only allowed"
+                document.getElementById("name").style.border = "2px solid red";
+                document.getElementById("name_error").style.color = "red";
+            }
+            else {
+                //document.getElementById("name_error").textContent = "Input Correctuuu..."
+                document.getElementById("name_error").textContent = "";
+                document.getElementById("name").style.border = "2px solid green";
+            }
+
+            //Mail validation
+            if (m == "") {
+                document.getElementById("email_error").textContent = "E-mail must be filled"
+                document.getElementById("mail").style.border = "2px solid red";
+                document.getElementById("email_error").style.color = "red";
+            }
+
+            else if (!email_Pattern.test(m)) {
+                document.getElementById("email_error").textContent = "Must  @gmail. com ..."
+                document.getElementById("mail").style.border = "2px solid red";
+                document.getElementById("email_error").style.color = "red";
+            }
+
+            else {
+                //document.getElementById("name_error").textContent = "Input Correctuuu..."
+                document.getElementById("email_error").textContent = "";
+                document.getElementById("mail").style.border = "2px solid green";
+            }
+
+            if (p == "") {
+                document.getElementById("phone_error").textContent = " number must be filled "
+                document.getElementById("phone").style.border = "2px solid red";
+                document.getElementById("phone_error").style.color = "red";
+            }
+
+            else if (!phone_Pattern.test(p)) {
+                document.getElementById("phone_error").textContent = "only numbers allowed."
+                document.getElementById("phone").style.border = "2px solid red";
+                document.getElementById("phone_error").style.color = "red";
+            }
+
+            else {
+                //document.getElementById("name_error").textContent = "Input Correctuuu..."
+                document.getElementById("phone_error").textContent = "";
+                document.getElementById("phone").style.border = "2px solid green";
+            }
+        }
+
+    </script>
+</body>
+
+</html>
